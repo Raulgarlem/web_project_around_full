@@ -1,0 +1,61 @@
+.info-tooltip__content {
+  min-height: 330px;
+  padding: 60px 36px;
+  text-align: center;
+}
+
+.info-tooltip__icon {
+  width: 116px;
+  height: 116px;
+  border: 4px solid #000;
+  border-radius: 50%;
+  margin: 0 auto 32px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  font-size: 76px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.info-tooltip__icon_type_success {
+  padding: 0 0 8px 4px;
+}
+
+.info-tooltip__icon_type_error {
+  font-weight: 300;
+}
+
+.info-tooltip__message {
+  margin: 0;
+  color: #000;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 29px;
+}
+
+@media screen and (max-width: 544px) {
+  .info-tooltip {
+    bottom: 0;
+  }
+
+  .info-tooltip__content {
+    max-width: 280px;
+    min-height: 308px;
+    margin: 0;
+    padding: 50px 18px;
+  }
+
+  .info-tooltip__icon {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 40px;
+  }
+
+  .info-tooltip__message {
+    font-size: 20px;
+    line-height: 24px;
+  }
+}

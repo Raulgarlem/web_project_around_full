@@ -1,0 +1,13 @@
+$kind: http-request
+url: https://postman-echo.com/post
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\":\"Hello API\",\r
+
+    \  \"userId\":42\r
+
+    }"
+order: 1000

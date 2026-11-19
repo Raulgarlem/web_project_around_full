@@ -1,0 +1,106 @@
+.auth {
+  width: 100%;
+  max-width: 358px;
+  margin-top: 60px;
+  color: #fff;
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.auth__title {
+  margin: 0 0 50px;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 29px;
+  text-align: center;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth__input {
+  height: 27px;
+  border: 0;
+  border-bottom: 2px solid #ccc;
+  margin-bottom: 30px;
+  padding: 0 0 9px;
+  box-sizing: border-box;
+  color: #fff;
+  background: transparent;
+  font-size: 14px;
+  line-height: 17px;
+  outline: none;
+}
+
+.auth__input::placeholder {
+  color: #ccc;
+}
+
+.auth__input:focus {
+  border-bottom-color: #fff;
+}
+
+.auth__submit {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 2px;
+  margin-top: 186px;
+  color: #000;
+  background: #fff;
+  font-size: 18px;
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.auth__submit:hover {
+  opacity: 0.85;
+}
+
+.auth__submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.auth__caption {
+  margin: 15px 0 0;
+  font-size: 14px;
+  line-height: 17px;
+  text-align: center;
+}
+
+.auth__link {
+  color: #fff;
+  text-decoration: none;
+}
+
+.auth__link:hover {
+  opacity: 0.6;
+}
+
+@media screen and (max-width: 544px) {
+  .auth {
+    max-width: 260px;
+    margin-top: 40px;
+  }
+
+  .auth__title {
+    margin-bottom: 40px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .auth__submit {
+    min-height: 46px;
+    margin-top: 143px;
+    font-size: 16px;
+    line-height: 19px;
+  }
+
+  .auth__caption {
+    margin-top: 20px;
+    font-size: 12px;
+    line-height: 15px;
+  }
+}
