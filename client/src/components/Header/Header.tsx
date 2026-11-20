@@ -32,7 +32,7 @@ function Header({ email, isLoggedIn, onSignOut }: HeaderProps): JSX.Element {
             className='header__link'
             to={isSignInPage ? '/signup' : '/signin'}
           >
-            {isSignInPage ? 'Regístrate' : 'Inicia sesión'}
+            {isSignInPage ? 'Regístrate' : 'Iniciar sesión'}
           </Link>
         )}
       </div>

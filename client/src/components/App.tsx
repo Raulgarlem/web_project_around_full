@@ -45,15 +45,20 @@ function App(): React.JSX.Element {
 
       try {
         const authUser = await checkToken(token);
-        const [userData, initialCards] = await Promise.all([
-          api.getUserInfo(),
-          api.getInitialCards(),
-        ]);
-
         setAuthEmail(authUser.email);
-        setCurrentUser(userData);
-        setCards(initialCards);
         setIsLoggedIn(true);
+
+        try {
+          const [userData, initialCards] = await Promise.all([
+            api.getUserInfo(),
+            api.getInitialCards(),
+          ]);
+
+          setCurrentUser(userData);
+          setCards(initialCards);
+        } catch (error: unknown) {
+          console.error('No se pudieron cargar los datos de la aplicación', error);
+        }
       } catch (error: unknown) {
         console.error(error);
         localStorage.removeItem('jwt');
@@ -84,24 +89,27 @@ function App(): React.JSX.Element {
     try {
       const token = await authorize(email, password);
       const authUser = await checkToken(token);
-      const [userData, initialCards] = await Promise.all([
-        api.getUserInfo(),
-        api.getInitialCards(),
-      ]);
 
       localStorage.setItem('jwt', token);
       setAuthEmail(authUser.email);
-      setCurrentUser(userData);
-      setCards(initialCards);
       setIsLoggedIn(true);
+
+      try {
+        const [userData, initialCards] = await Promise.all([
+          api.getUserInfo(),
+          api.getInitialCards(),
+        ]);
+
+        setCurrentUser(userData);
+        setCards(initialCards);
+      } catch (error: unknown) {
+        console.error('No se pudieron cargar los datos de la aplicación', error);
+      }
     } catch (error: unknown) {
       setInfoTooltip({
         isOpen: true,
         isSuccess: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Ups, algo salió mal. Por favor, inténtalo de nuevo.',
+        message: 'Uy, algo salió mal. Por favor, inténtalo de nuevo.',
       });
       throw error;
     }
@@ -122,10 +130,7 @@ function App(): React.JSX.Element {
       setInfoTooltip({
         isOpen: true,
         isSuccess: false,
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Ups, algo salió mal. Por favor, inténtalo de nuevo.',
+        message: 'Uy, algo salió mal. Por favor, inténtalo de nuevo.',
       });
       throw error;
     }
@@ -137,6 +142,7 @@ function App(): React.JSX.Element {
     setAuthEmail('');
     setCurrentUser(null);
     setCards([]);
+    setPopup(null);
   }
 
   async function handleCardLike(card: CardData): Promise<void> {

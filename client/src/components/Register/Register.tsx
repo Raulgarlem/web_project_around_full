@@ -55,16 +55,24 @@ function Register({ onRegister }: RegisterProps): React.JSX.Element {
         <button
           className='auth__submit'
           type='submit'
-          disabled={isSubmitting || !email || password.length < 8}
+          disabled={isSubmitting}
         >
           {isSubmitting ? 'Registrando...' : 'Regístrate'}
         </button>
       </form>
       <p className='auth__caption'>
-        ¿Ya eres miembro?{' '}
-        <Link className='auth__link' to='/signin'>
-          Inicia sesión aquí
-        </Link>
+        <span className='auth__copy auth__copy_type_desktop'>
+          ¿Ya eres miembro?{' '}
+          <Link className='auth__link' to='/signin'>
+            Inicia sesión aquí
+          </Link>
+        </span>
+        <span className='auth__copy auth__copy_type_mobile'>
+          ¿Ya eres miembro?{' '}
+          <Link className='auth__link' to='/signin'>
+            ¡Inicia sesión aquí!
+          </Link>
+        </span>
       </p>
     </main>
   );

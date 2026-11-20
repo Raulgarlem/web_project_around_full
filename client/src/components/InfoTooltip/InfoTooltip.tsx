@@ -29,14 +29,12 @@ function InfoTooltip({
           aria-label='Cerrar'
           onClick={onClose}
         />
-        <div
-          className={`info-tooltip__icon info-tooltip__icon_type_${
-            isSuccess ? 'success' : 'error'
-          }`}
+        <img
+          className='info-tooltip__icon'
+          src={`/images/info-${isSuccess ? 'success' : 'error'}.svg`}
+          alt=''
           aria-hidden='true'
-        >
-          {isSuccess ? '✓' : '×'}
-        </div>
+        />
         <p className='info-tooltip__message'>{message}</p>
       </div>
     </div>

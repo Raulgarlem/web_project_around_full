@@ -29,7 +29,10 @@ function Login({ onLogin }: LoginProps): React.JSX.Element {
 
   return (
     <main className='auth page__section'>
-      <h1 className='auth__title'>Inicia sesión</h1>
+      <h1 className='auth__title'>
+        <span className='auth__copy auth__copy_type_desktop'>Inicia sesión</span>
+        <span className='auth__copy auth__copy_type_mobile'>Iniciar sesión</span>
+      </h1>
       <form className='auth__form' onSubmit={handleSubmit}>
         <input
           className='auth__input'
@@ -55,9 +58,20 @@ function Login({ onLogin }: LoginProps): React.JSX.Element {
         <button
           className='auth__submit'
           type='submit'
-          disabled={isSubmitting || !email || password.length < 8}
+          disabled={isSubmitting}
         >
-          {isSubmitting ? 'Entrando...' : 'Inicia sesión'}
+          {isSubmitting ? (
+            'Entrando...'
+          ) : (
+            <>
+              <span className='auth__copy auth__copy_type_desktop'>
+                Inicia sesión
+              </span>
+              <span className='auth__copy auth__copy_type_mobile'>
+                Iniciar sesión
+              </span>
+            </>
+          )}
         </button>
       </form>
       <p className='auth__caption'>
