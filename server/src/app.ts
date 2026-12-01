@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { createUser, login } from './controllers/users.js';
 import { auth } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
+import { loginLimiter, registerLimiter } from './middleware/limiter.js';
 import router from './routes/index.js';
 
 const PORT = Number(process.env.PORT) || 3001;
@@ -20,8 +21,8 @@ mongoose
 
 app.use(express.json());
 app.use(cors({ origin: 'http://localhost:3000' }));
-app.post('/signup', createUser);
-app.post('/signin', login);
+app.post('/signup', registerLimiter, createUser);
+app.post('/signin', loginLimiter, login);
 
 app.use(auth);
 app.use(router);

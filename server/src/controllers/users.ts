@@ -4,9 +4,24 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import User from '../models/user.js';
 
-const getUsers = async (_req: Request, res: Response) => {
+const publicProfile = ({ _id, name, about, avatar }: InstanceType<typeof User>) => ({
+  _id,
+  name,
+  about,
+  avatar,
+});
+
+const privateProfile = (user: InstanceType<typeof User>) => ({
+  ...publicProfile(user),
+  email: user.email,
+});
+
+const visibleProfile = (user: InstanceType<typeof User>, viewerId?: string) =>
+  user._id.toString() === viewerId ? privateProfile(user) : publicProfile(user);
+
+const getUsers = async (req: Request, res: Response) => {
   const users = await User.find({});
-  res.json(users);
+  res.json(users.map((user) => visibleProfile(user, req.user?._id)));
 };
 
 const getUserById = async (req: Request, res: Response) => {
@@ -18,7 +33,7 @@ const getUserById = async (req: Request, res: Response) => {
     });
   }
 
-  res.json(user);
+  res.json(visibleProfile(user, req.user?._id));
 };
 
 const getCurrentUser = async (req: Request, res: Response) => {
@@ -30,7 +45,7 @@ const getCurrentUser = async (req: Request, res: Response) => {
     });
   }
 
-  res.json(user);
+  res.json(privateProfile(user));
 };
 
 const createUser = async (req: Request, res: Response) => {
@@ -71,13 +86,7 @@ const createUser = async (req: Request, res: Response) => {
     throw error;
   }
 
-  res.status(201).json({
-    _id: user._id,
-    name: user.name,
-    about: user.about,
-    avatar: user.avatar,
-    email: user.email,
-  });
+  res.status(201).json(privateProfile(user));
 };
 
 const login = async (req: Request, res: Response) => {
@@ -107,13 +116,7 @@ const login = async (req: Request, res: Response) => {
   const token = jwt.sign({ _id: user._id.toString() }, secret, { expiresIn: '7d' });
   res.status(200).json({
     token,
-    user: {
-      _id: user._id,
-      email: user.email,
-      name: user.name,
-      about: user.about,
-      avatar: user.avatar,
-    },
+    user: privateProfile(user),
   });
 };
 
@@ -131,7 +134,7 @@ const updateProfile = async (req: Request, res: Response) => {
     });
   }
 
-  res.json(user);
+  res.json(privateProfile(user));
 };
 
 const updateAvatar = async (req: Request, res: Response) => {
@@ -148,7 +151,7 @@ const updateAvatar = async (req: Request, res: Response) => {
     });
   }
 
-  res.json(user);
+  res.json(privateProfile(user));
 };
 
 export {
