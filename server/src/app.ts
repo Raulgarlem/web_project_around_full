@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { createUser, login } from './controllers/users.js';
+import { auth } from './middleware/auth.js';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.js';
 import router from './routes/index.js';
 
@@ -22,13 +23,7 @@ app.use(cors({ origin: 'http://localhost:3000' }));
 app.post('/signup', createUser);
 app.post('/signin', login);
 
-app.use((req, _res, next) => {
-  req.user = {
-    _id: '6afb6dfc4468da05c7d4871d',
-  };
-
-  next();
-});
+app.use(auth);
 app.use(router);
 
 app.use(notFoundHandler);
