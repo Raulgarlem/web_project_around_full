@@ -28,6 +28,10 @@ const errorHandler = (
     error instanceof mongoose.Error.ValidationError ||
     error instanceof mongoose.Error.CastError;
   const statusCode = isMongooseError ? 400 : (error.statusCode ?? 500);
+  if (statusCode === 500) {
+    console.error('Error interno del servidor', error);
+  }
+
   const message =
     statusCode === 500 ? 'Ha ocurrido un error en el servidor' : error.message;
 
