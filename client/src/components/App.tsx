@@ -10,7 +10,7 @@ import type {
   UserData,
 } from '../types/types.ts';
 import api from '../utils/api.ts';
-import { authorize, checkToken, register } from '../utils/auth.ts';
+import { authorize, register } from '../utils/auth.ts';
 import Footer from './Footer/Footer';
 import Header from './Header/Header';
 import InfoTooltip from './InfoTooltip/InfoTooltip';
@@ -25,9 +25,8 @@ function App(): React.JSX.Element {
   const [cards, setCards] = useState<CardData[]>([]);
   const [popup, setPopup] = useState<PopupConfig | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isAuthChecking, setIsAuthChecking] = useState(true);
-  const [authEmail, setAuthEmail] = useState('');
+  const isLoggedIn = currentUser !== null;
   const [infoTooltip, setInfoTooltip] = useState({
     isOpen: false,
     isSuccess: false,
@@ -44,25 +43,17 @@ function App(): React.JSX.Element {
       }
 
       try {
-        const authUser = await checkToken(token);
-        setAuthEmail(authUser.email);
-        setIsLoggedIn(true);
+        setCurrentUser(await api.getUserInfo());
 
         try {
-          const [userData, initialCards] = await Promise.all([
-            api.getUserInfo(),
-            api.getInitialCards(),
-          ]);
-
-          setCurrentUser(userData);
-          setCards(initialCards);
+          setCards(await api.getInitialCards());
         } catch (error: unknown) {
           console.error('No se pudieron cargar los datos de la aplicación', error);
         }
       } catch (error: unknown) {
         console.error(error);
         localStorage.removeItem('jwt');
-        setIsLoggedIn(false);
+        setCurrentUser(null);
       } finally {
         setIsAuthChecking(false);
       }
@@ -87,21 +78,14 @@ function App(): React.JSX.Element {
 
   async function handleLogin(email: string, password: string): Promise<void> {
     try {
-      const token = await authorize(email, password);
-      const authUser = await checkToken(token);
+      const { token, user } = await authorize(email, password);
 
       localStorage.setItem('jwt', token);
-      setAuthEmail(authUser.email);
-      setIsLoggedIn(true);
+      setCurrentUser(user);
 
       try {
-        const [userData, initialCards] = await Promise.all([
-          api.getUserInfo(),
-          api.getInitialCards(),
-        ]);
-
-        setCurrentUser(userData);
-        setCards(initialCards);
+        const initialCards = await api.getInitialCards();
+        if (localStorage.getItem('jwt') === token) setCards(initialCards);
       } catch (error: unknown) {
         console.error('No se pudieron cargar los datos de la aplicación', error);
       }
@@ -138,8 +122,6 @@ function App(): React.JSX.Element {
 
   function handleSignOut(): void {
     localStorage.removeItem('jwt');
-    setIsLoggedIn(false);
-    setAuthEmail('');
     setCurrentUser(null);
     setCards([]);
     setPopup(null);
@@ -242,7 +224,7 @@ function App(): React.JSX.Element {
       <div className='page'>
         <div className='page__content'>
           <Header
-            email={authEmail}
+            email={currentUser?.email ?? ''}
             isLoggedIn={isLoggedIn}
             onSignOut={handleSignOut}
           />

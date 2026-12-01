@@ -16,17 +16,26 @@ class Api {
     this.headers = headers;
   }
 
-  private async request<T>(
+  public async request<T>(
     endpoint: string,
     options: RequestInit = {},
   ): Promise<T> {
+    const headers = new Headers(this.headers);
+    new Headers(options.headers).forEach((value, name) => headers.set(name, value));
+
+    if (endpoint !== '/signup' && endpoint !== '/signin') {
+      const token = localStorage.getItem('jwt');
+      if (token) headers.set('Authorization', `Bearer ${token}`);
+    }
+
     const response = await fetch(`${this.baseUrl}${endpoint}`, {
-      headers: this.headers,
       ...options,
+      headers,
     });
 
     if (!response.ok) {
-      throw new Error(`Error ${response.status}: ${response.statusText}`);
+      const body = await response.json().catch(() => null) as { message?: string } | null;
+      throw new Error(body?.message || `Error ${response.status}: ${response.statusText}`);
     }
 
     if (response.status === 204) return undefined as T;

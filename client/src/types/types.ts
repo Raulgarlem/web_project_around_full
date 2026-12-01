@@ -10,4 +10,11 @@ export type {
   ModalData,
   ModalData as PopupConfig,
 } from '../interfaces/ModalData.ts';
-export type { UserData } from '../interfaces/UserData.ts';
+import type { UserData } from '../interfaces/UserData.ts';
+
+export type { UserData };
+
+export interface SignInResponse {
+  token: string;
+  user: UserData;
+}
